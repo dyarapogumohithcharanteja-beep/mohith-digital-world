@@ -36,4 +36,41 @@ header{display:flex;justify-content:space-between;align-items:center;padding:22p
 <div class="notice"><strong>Privacy note:</strong> This page is public. I only share safe summaries and achievements here. Personal financial records, exact balances, repayment details and private notes stay in a separate private tracker — never in this public website.</div>
 </main>
 <footer>© 2027 Mohith's Digital World · Updated by Mohith · Built to track growth, not perfection.</footer>
-</div></body></html>
+</div>
+<script>
+function mohithProgressLoaded(data) {
+  const entries = data.entries || [];
+  const total = key => entries.reduce(
+    (sum, item) => sum + (Number(item[key]) || 0), 0
+  );
+
+  const values = document.querySelectorAll(".stat .value");
+
+  const minutes = n => {
+    const h = Math.floor(n / 60);
+    const m = n % 60;
+    return h ? `${h}h ${m}m` : `${m} min`;
+  };
+
+  if (values.length >= 6) {
+    values[0].textContent = minutes(total("aiMinutes"));
+    values[1].textContent = minutes(total("fitnessMinutes"));
+    values[2].textContent = minutes(total("educationMinutes"));
+    values[3].textContent = total("habits");
+    values[4].textContent = entries.filter(
+      x => x.achievement && x.achievement !== "-"
+    ).length;
+    values[5].textContent = entries.filter(
+      x => x.financialAchievement && x.financialAchievement !== "-"
+    ).length;
+  }
+}
+
+const progressScript = document.createElement("script");
+progressScript.src =
+  "https://script.google.com/macros/s/AKfycbzMBezOGpEP1IwXssnKIbxmndObRo3lx0viYZniQN9sWkMh2A02cdLdMyI3_5XVOfrLHA/exec?callback=mohithProgressLoaded";
+document.body.appendChild(progressScript);
+</script>
+</body>
+</html>
+</body></html>
