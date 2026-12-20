@@ -1,1 +1,96 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Mohith's Digital World | 2027</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d19;color:#eef3ff;font-family:Arial,sans-serif}
+header{padding:48px 20px 30px;text-align:center;background:linear-gradient(140deg,#101e38,#111027)}
+.tag{color:#69d9ff;font-size:12px;letter-spacing:3px}
+h1{font-size:34px;margin:15px 0 8px}
+.sub{color:#a9b7d0;line-height:1.6}
+main{max-width:950px;margin:auto;padding:24px 16px}
+.section{font-size:19px;margin:24px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:#111b2d;border:1px solid #263651;border-radius:15px;padding:19px;min-height:120px}
+.card small{color:#9aacc8;font-size:12px}
+.value{font-size:25px;font-weight:bold;margin-top:15px;color:#70dcff}
+.note{color:#9aacc8;font-size:13px;line-height:1.6;margin-top:22px}
+.status{margin-top:18px;padding:13px;border-radius:10px;background:#111b2d;color:#a9b7d0;font-size:13px}
+footer{text-align:center;color:#75839c;padding:30px 15px;font-size:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}h1{font-size:44px}}
+</style>
+</head>
+<body>
+<header>
+<div class="tag">MY PERSONAL JOURNEY • 2027</div>
+<h1>Mohith's Digital World</h1>
+<div class="sub">Building my future, one day at a time.</div>
+</header>
+
+<main>
+<div class="section">My 2027 Progress</div>
+<div class="grid">
+<div class="card"><small>AI & TECHNOLOGY</small><div class="value" id="ai">0 min</div></div>
+<div class="card"><small>FITNESS</small><div class="value" id="fitness">0 min</div></div>
+<div class="card"><small>EDUCATION</small><div class="value" id="education">0 min</div></div>
+<div class="card"><small>DAILY DISCIPLINE</small><div class="value" id="habits">0</div></div>
+<div class="card"><small>ACHIEVEMENTS</small><div class="value" id="achievements">0</div></div>
+<div class="card"><small>FINANCIAL MILESTONES</small><div class="value" id="finance">0</div></div>
+</div>
+
+<div class="status" id="status">Connecting to my progress tracker...</div>
+<p class="note">Every day is a new opportunity to improve. Small steps, consistent effort, and a stronger future.</p>
+</main>
+
+<footer>MOHITH'S DIGITAL WORLD • 2027</footer>
+
+<script>
+(function(){
+  const endpoint = "https://script.google.com/macros/s/AKfycbzMBezOGpEP1IwXssnKIbxmndObRo3lx0viYZniQN9sWkMh2A02cdLdMyI3_5XVOfrLHA/exec";
+
+  function minutes(n){
+    n = Number(n) || 0;
+    const h = Math.floor(n/60);
+    const m = n%60;
+    return h ? h+"h "+m+"m" : m+" min";
+  }
+
+  window.mohithProgressLoaded = function(data){
+    if(!data || !Array.isArray(data.entries)){
+      document.getElementById("status").textContent = "Progress data format error.";
+      return;
+    }
+
+    const entries = data.entries;
+    const total = key => entries.reduce((sum,item)=>sum+(Number(item[key])||0),0);
+
+    document.getElementById("ai").textContent = minutes(total("aiMinutes"));
+    document.getElementById("fitness").textContent = minutes(total("fitnessMinutes"));
+    document.getElementById("education").textContent = minutes(total("educationMinutes"));
+    document.getElementById("habits").textContent = total("habits");
+    document.getElementById("achievements").textContent =
+      entries.filter(x=>x.achievement && x.achievement.trim() && x.achievement!=="-").length;
+    document.getElementById("finance").textContent =
+      entries.filter(x=>x.financialAchievement && x.financialAchievement.trim() && x.financialAchievement!=="-").length;
+
+    document.getElementById("status").textContent =
+      "Live data connected • "+(data.totalDays || entries.length)+" progress entries loaded.";
+  };
+
+  const script = document.createElement("script");
+  script.src = endpoint + "?callback=mohithProgressLoaded";
+  script.onerror = function(){
+    document.getElementById("status").textContent =
+      "Unable to connect. Please refresh the page.";
+  };
+  document.body.appendChild(script);
+})();
+</script>
+</body>
+</html>
+
