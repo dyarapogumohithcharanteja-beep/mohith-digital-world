@@ -73,4 +73,156 @@ document.body.appendChild(progressScript);
 </script>
 </body>
 </html>
+
+<script>
+window.mohithProgressLoaded = function(data) {
+  const entries = data.entries || [];
+  const values = document.querySelectorAll(".stat .value");
+
+  const sum = key => entries.reduce(
+    (total, item) => total + (Number(item[key]) || 0), 0
+  );
+
+  const format = n => {
+    const h = Math.floor(n / 60);
+    const m = n % 60;
+    return h > 0 ? `${h}h ${m}m` : `${m} min`;
+  };
+
+  if (values.length < 6) return;
+
+  values[0].textContent = format(sum("aiMinutes"));
+  values[1].textContent = format(sum("fitnessMinutes"));
+  values[2].textContent = format(sum("educationMinutes"));
+  values[3].textContent = sum("habits");
+  values[4].textContent = entries.filter(
+    x => x.achievement && x.achievement !== "-"
+  ).length;
+  values[5].textContent = entries.filter(
+    x => x.financialAchievement && x.financialAchievement !== "-"
+  ).length;
+};
+
+(function() {
+  const script = document.createElement("script");
+  script.src = "https://script.google.com/macros/s/AKfycbzMBezOGpEP1IwXssnKIbxmndObRo3lx0viYZniQN9sWkMh2A02cdLdMyI3_5XVOfrLHA/exec?callback=mohithProgressLoaded";
+  document.body.appendChild(script);
+})();
+</script>
+</body>
+</html>
+
+<script>
+window.mohithProgressLoaded = function(data) {
+  const entries = data.entries || [];
+  const values = document.querySelectorAll(".stat .value");
+
+  const sum = key => entries.reduce(
+    (total, item) => total + (Number(item[key]) || 0), 0
+  );
+
+  const format = n => {
+    const h = Math.floor(n / 60);
+    const m = n % 60;
+    return h > 0 ? `${h}h ${m}m` : `${m} min`;
+  };
+
+  if (values.length < 6) return;
+
+  values[0].textContent = format(sum("aiMinutes"));
+  values[1].textContent = format(sum("fitnessMinutes"));
+  values[2].textContent = format(sum("educationMinutes"));
+  values[3].textContent = sum("habits");
+  values[4].textContent = entries.filter(
+    x => x.achievement && x.achievement !== "-"
+  ).length;
+  values[5].textContent = entries.filter(
+    x => x.financialAchievement && x.financialAchievement !== "-"
+  ).length;
+};
+
+(function() {
+  const script = document.createElement("script");
+  script.src = "https://script.google.com/macros/s/AKfycbzMBezOGpEP1IwXssnKIbxmndObRo3lx0viYZniQN9sWkMh2A02cdLdMyI3_5XVOfrLHA/exec?callback=mohithProgressLoaded";
+  document.body.appendChild(script);
+})();
+</script>
+</body>
+</html>
+
+<script>
+window.mohithProgressLoaded = function(data) {
+  const entries = data.entries || [];
+  const values = document.querySelectorAll(".stat .value");
+
+  const sum = key => entries.reduce(
+    (total, item) => total + (Number(item[key]) || 0), 0
+  );
+
+  const format = n => {
+    const h = Math.floor(n / 60);
+    const m = n % 60;
+    return h > 0 ? `${h}h ${m}m` : `${m} min`;
+  };
+
+  if (values.length < 6) return;
+
+  values[0].textContent = format(sum("aiMinutes"));
+  values[1].textContent = format(sum("fitnessMinutes"));
+  values[2].textContent = format(sum("educationMinutes"));
+  values[3].textContent = sum("habits");
+  values[4].textContent = entries.filter(
+    x => x.achievement && x.achievement !== "-"
+  ).length;
+  values[5].textContent = entries.filter(
+    x => x.financialAchievement && x.financialAchievement !== "-"
+  ).length;
+};
+
+<script>
+window.mohithProgressLoaded = function(data) {
+  const entries = data.entries || [];
+  const values = document.querySelectorAll(".stat .value");
+
+  const sum = key => entries.reduce(
+    (total, item) => total + (Number(item[key]) || 0), 0
+  );
+
+  const format = n => {
+    const h = Math.floor(n / 60);
+    const m = n % 60;
+    return h > 0 ? `${h}h ${m}m` : `${m} min`;
+  };
+
+  if (values.length < 6) return;
+
+  values[0].textContent = format(sum("aiMinutes"));
+  values[1].textContent = format(sum("fitnessMinutes"));
+  values[2].textContent = format(sum("educationMinutes"));
+  values[3].textContent = sum("habits");
+  values[4].textContent = entries.filter(
+    x => x.achievement && x.achievement !== "-"
+  ).length;
+  values[5].textContent = entries.filter(
+    x => x.financialAchievement && x.financialAchievement !== "-"
+  ).length;
+};
+
+(function() {
+  const script = document.createElement("script");
+  script.src = "https://script.google.com/macros/s/AKfycbzMBezOGpEP1IwXssnKIbxmndObRo3lx0viYZniQN9sWkMh2A02cdLdMyI3_5XVOfrLHA/exec?callback=mohithProgressLoaded";
+  document.body.appendChild(script);
+})();
+</script>
+</body>
+</html>
+
+(function() {
+  const script = document.createElement("script");
+  script.src = "https://script.google.com/macros/s/AKfycbzMBezOGpEP1IwXssnKIbxmndObRo3lx0viYZniQN9sWkMh2A02cdLdMyI3_5XVOfrLHA/exec?callback=mohithProgressLoaded";
+  document.body.appendChild(script);
+})();
+</script>
+</body>
+</html>
 </body></html>
